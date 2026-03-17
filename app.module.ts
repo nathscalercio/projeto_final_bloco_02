@@ -1,0 +1,22 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { CategoriaModule } from "./src/categoria/categoria.module";
+import { ProdutoModule } from './src/produto/produto.module';
+
+@Module({
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'mysql',
+      host: 'localhost',
+      port: 3306,
+      username: 'root',
+      password: 'root',
+      database: 'db_farmacia',
+      autoLoadEntities: true,
+      synchronize: true,
+    }),
+    CategoriaModule,
+    ProdutoModule,
+  ],
+})
+export class AppModule {}
