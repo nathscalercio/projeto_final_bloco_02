@@ -27,8 +27,8 @@ let CategoriaController = class CategoriaController {
     findById(id) {
         return this.categoriaService.findById(id);
     }
-    findByNome(nome) {
-        return this.categoriaService.findByNome(nome);
+    findByDescricao(descricao) {
+        return this.categoriaService.findByDescricao(descricao);
     }
     create(categoria) {
         return this.categoriaService.create(categoria);
@@ -57,13 +57,13 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], CategoriaController.prototype, "findById", null);
 __decorate([
-    (0, common_1.Get)('/nome/:nome'),
+    (0, common_1.Get)('/descricao/:descricao'),
     (0, common_1.HttpCode)(200),
-    __param(0, (0, common_1.Param)('nome')),
+    __param(0, (0, common_1.Param)('descricao')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
-], CategoriaController.prototype, "findByNome", null);
+], CategoriaController.prototype, "findByDescricao", null);
 __decorate([
     (0, common_1.Post)(),
     (0, common_1.HttpCode)(201),

@@ -8,15 +8,19 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProdutoModule = void 0;
 const common_1 = require("@nestjs/common");
-const produto_controller_1 = require("./produto.controller");
+const typeorm_1 = require("@nestjs/typeorm");
+const produto_entity_1 = require("./entities/produto.entity");
 const produto_service_1 = require("./produto.service");
+const produto_controller_1 = require("./produto.controller");
 let ProdutoModule = class ProdutoModule {
 };
 exports.ProdutoModule = ProdutoModule;
 exports.ProdutoModule = ProdutoModule = __decorate([
     (0, common_1.Module)({
+        imports: [typeorm_1.TypeOrmModule.forFeature([produto_entity_1.Produto])],
+        providers: [produto_service_1.ProdutoService],
         controllers: [produto_controller_1.ProdutoController],
-        providers: [produto_service_1.ProdutoService]
+        exports: [produto_service_1.ProdutoService],
     })
 ], ProdutoModule);
 //# sourceMappingURL=produto.module.js.map

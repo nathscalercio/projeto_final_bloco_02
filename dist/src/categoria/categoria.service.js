@@ -33,10 +33,10 @@ let CategoriaService = class CategoriaService {
             throw new common_1.HttpException('Categoria não encontrada!', common_1.HttpStatus.NOT_FOUND);
         return categoria;
     }
-    async findByNome(nome) {
+    async findByDescricao(descricao) {
         return await this.categoriaRepository.find({
             where: {
-                nome: (0, typeorm_2.ILike)(`%${nome}%`),
+                descricao: (0, typeorm_2.ILike)(`%${descricao}%`),
             },
         });
     }

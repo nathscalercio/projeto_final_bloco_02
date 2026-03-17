@@ -5,7 +5,7 @@ export declare class CategoriaService {
     constructor(categoriaRepository: Repository<Categoria>);
     findAll(): Promise<Categoria[]>;
     findById(id: number): Promise<Categoria>;
-    findByNome(nome: string): Promise<Categoria[]>;
+    findByDescricao(descricao: string): Promise<Categoria[]>;
     create(categoria: Categoria): Promise<Categoria>;
     update(categoria: Categoria): Promise<Categoria>;
     delete(id: number): Promise<void>;
